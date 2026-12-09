@@ -1,0 +1,52 @@
+{
+  "status": "approved_v1.1_2026-12-09",
+  "domains": [
+    "identity_users_sessions",
+    "workspaces_and_organisations",
+    "client_tenants",
+    "roles_and_permissions",
+    "clients_and_contacts",
+    "services",
+    "projects",
+    "tasks_and_assignments",
+    "production_and_content",
+    "content_versions_and_reviews",
+    "comments_and_timestamped_video_feedback",
+    "approvals_and_amendment_requests",
+    "analytics_sources_and_snapshots",
+    "reports_and_client_visibility",
+    "files_and_external_storage_references",
+    "invoices_and_payments",
+    "integrations_and_sync_jobs",
+    "AI_agents_and_tool_permissions",
+    "AI_approvals",
+    "audit_events",
+    "personal_workspace_data",
+    "explicit_cross_workspace_shares",
+    "second_brain_knowledge (items, versions, links, sources, embeddings)"
+  ],
+  "mandatory_invariants": [
+    "Every client-owned record is tenant-scoped.",
+    "Every client-facing API verifies the authenticated contact's tenant membership and record visibility.",
+    "Personal workspace records are inaccessible to agency and client identities.",
+    "Internal-only and unapproved records cannot be returned by client APIs.",
+    "External file references retain provider, owner/tenant, permission metadata and revocation status.",
+    "Audit events record actor, action, target, timestamp and relevant approval."
+  ],
+  "do_not_assume": [
+    "Final table names or ORM",
+    "Hosting region"
+  ],
+  "design_document": "CORE_DOCUMENTS/07_DATABASE_AND_DATA_MODEL.md",
+  "approved_mechanisms": [
+    "RLS on every table",
+    "active-workspace session context (session_contexts) required by every policy",
+    "client_id on every client-owned row from day one",
+    "separate internal_comments vs client_feedback tables",
+    "OAuth tokens in Supabase Vault",
+    "append-only audit_events with triggers",
+    "soft delete + pg_cron purge (30 days) and audit purge (12 months)",
+    "SQL migrations via Supabase CLI + generated TS types",
+    "nightly encrypted pg_dump via GitHub Action"
+  ]
+}

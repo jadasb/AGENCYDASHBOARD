@@ -1,0 +1,100 @@
+{
+  "direction": "Notion clarity + Apple premium simplicity; editorial, soft colour",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "navigation": "hybrid_sidebar_and_top_navigation",
+  "density": "balanced",
+  "shared_principles": [
+    "clear_hierarchy",
+    "premium_simplicity",
+    "editorial_layout",
+    "accessible_contrast",
+    "responsive_design",
+    "customisable_widgets"
+  ],
+  "environments": {
+    "JA WAR ROOM HQ": {
+      "accents": [
+        "pink",
+        "red",
+        "brown"
+      ],
+      "exact_tokens": {
+        "lipstick_red": "#B5180F",
+        "oxblood": "#6E1A1C",
+        "dusty_rose": "#C98B8F",
+        "bone": "#EEEAE3",
+        "ink": "#0E0E0E",
+        "source": "Colours only from 'No_Name_Brand_Identity_Pitch_v2' palette; no brand name"
+      },
+      "status": "confirmed"
+    },
+    "NAMETBC HQ": {
+      "accents": [
+        "orange",
+        "brown"
+      ],
+      "previous": "blue + pink (replaced 2026-12-09)",
+      "exact_tokens": {
+        "espresso": "#2B1A12",
+        "orange": "#E2621B",
+        "cream": "#F3E9DC",
+        "source": "Colours only from DARE direction (DXB AGENCY BRANDING draft 04); no DARE name, logo or Bodoni"
+      },
+      "status": "confirmed"
+    },
+    "NAMETBC CLIENT PORTAL": {
+      "accents": [
+        "orange",
+        "red"
+      ],
+      "exact_tokens": "revisit_when_portal_is_built",
+      "notes": "Close to NAMETBC HQ orange; revisit at portal build."
+    }
+  },
+  "navigation_components": [
+    "sidebar",
+    "top_navigation",
+    "universal_command_bar"
+  ],
+  "ai_orb": {
+    "home": "large_central_interactive_orb",
+    "persistent": "small_floating_orb",
+    "states": [
+      "idle",
+      "listening",
+      "thinking",
+      "executing",
+      "awaiting_approval",
+      "complete",
+      "error"
+    ],
+    "reference": {
+      "status": "confirmed",
+      "file": "../REFERENCE IMAGERY/nuH9ArfSIuGsznYn4TcK6HU5YZ2ObJ4aUuhrU7ngqlMHFLLEvswFSS_t69e1t85YIRD_eAIB4cOl8xHMX10edEBU8Jt2puc0GZwVXGqK5LeQQJXsyt3BawdgTSQB9OhZvJmuzx218CDO-fVXZ1yID560_iyEadEAYZ921xoUGxADWoB9rLMAumIMzFBexKOB.jpeg",
+      "description": "Spherical orb formed from fine blue/violet particle ribbons with magenta-red inner wisps on a black background. Use as high-level visual direction only; create an original design."
+    }
+  },
+  "branding": {
+    "logos": null,
+    "final_names": null,
+    "exact_colours": "see environments.*.exact_tokens",
+    "centralised_tokens_required": true
+  },
+  "brand_relationship": {
+    "status": "confirmed",
+    "decision": "OS identity is separate from the agency brand; agency brand used only for client-facing/social work. OS borrows colour values only."
+  },
+  "typography": {
+    "status": "confirmed",
+    "ui_font": "Inter",
+    "display_font": null,
+    "notes": "Inter only throughout the OS."
+  },
+  "default_theme": {
+    "status": "confirmed",
+    "value": "follow_system"
+  }
+}

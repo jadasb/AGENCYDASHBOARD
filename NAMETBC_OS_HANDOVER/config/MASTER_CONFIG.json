@@ -1,0 +1,567 @@
+{
+  "project": {
+    "working_name": "NAMETBC OS",
+    "status": "discovery_and_architecture",
+    "version": "1.0.0",
+    "purpose": "One integrated platform with three distinct, securely separated workspaces.",
+    "environments": [
+      "JA WAR ROOM HQ",
+      "NAMETBC HQ",
+      "NAMETBC CLIENT PORTAL"
+    ]
+  },
+  "decision_status_legend": {
+    "confirmed": "Explicitly selected or approved by the user",
+    "proposed": "Suggested design to validate",
+    "open": "Not yet decided"
+  },
+  "architecture": {
+    "approach": "shared_backend_three_separate_workspaces",
+    "shared_services": [
+      "database",
+      "authentication_infrastructure",
+      "integration_layer",
+      "AI_orchestration",
+      "audit_logging"
+    ],
+    "separate_security_domains": [
+      "personal_workspace",
+      "agency_workspace",
+      "client_tenants"
+    ],
+    "client_tenant_isolation": "mandatory_server_side_enforcement",
+    "two_factor_authentication_initial_release": false,
+    "session_management_and_logout": true,
+    "identity_model": {
+      "status": "confirmed",
+      "decision": "single_owner_account_with_workspace_switching",
+      "notes": "Owner uses one login to access JA WAR ROOM HQ and NAMETBC HQ. Personal workspace data remains server-side isolated from all other agency and client identities. Client portal accounts remain separate identities."
+    },
+    "hosting_region": {
+      "status": "confirmed",
+      "preference": "UAE_if_free_or_near_free_otherwise_cheapest_secure_region",
+      "cost_preference": "free_or_minimal",
+      "open_question": null,
+      "decision": "Not a hard residency requirement; cost wins.",
+      "rationale": "User: the OS takes no payments and signs no contracts; social platforms connect via back-end integrations."
+    },
+    "monthly_infrastructure_budget_usd": {
+      "status": "confirmed",
+      "ceiling": 25,
+      "excludes": "AI usage"
+    },
+    "technology_stack": {
+      "status": "confirmed",
+      "approved": "2026-12-09",
+      "option": "A",
+      "app": "Next.js + TypeScript (single codebase)",
+      "database_and_auth": "Supabase (Postgres + Auth + Row-Level Security) — Free plan at launch",
+      "hosting": "Vercel Pro (Hobby plan is non-commercial)",
+      "ai": "Claude API (Anthropic SDK); orchestrator + specialist agents in our own code; usage billed separately",
+      "testing": "Vitest, Playwright, database-level RLS/access tests",
+      "error_tracking": "Sentry free tier",
+      "estimated_monthly_usd": 20,
+      "mitigations": [
+        "Nightly automated database backup (Supabase Free has no backups)",
+        "Keep project active to avoid 7-day inactivity pause",
+        "Upgrade Supabase to Pro (+$25/month) when budget allows"
+      ],
+      "region": "Nearest available to UAE (likely Mumbai or Frankfurt); verify before provisioning",
+      "pre_provisioning_check": "Re-verify pricing and terms on official Vercel and Supabase pages before signup"
+    },
+    "active_workspace_safeguard": {
+      "status": "confirmed",
+      "rule": "Personal data invisible in agency context, even to owner and owner's AI agents"
+    }
+  },
+  "environments": {
+    "personal": {
+      "name": "JA WAR ROOM HQ",
+      "purpose": "Private personal operating system and personal chief-of-staff workspace",
+      "modules": [
+        "calendar_and_daily_agenda",
+        "tasks_and_reminders",
+        "personal_finances_investments_net_worth",
+        "health_and_fitness",
+        "goals_and_long_term_planning",
+        "notes_and_knowledge",
+        "travel_and_bookings",
+        "personal_AI_assistant"
+      ],
+      "ai_personality": "conversational_proactive_familiar",
+      "accent_direction": [
+        "pink",
+        "red",
+        "brown"
+      ],
+      "privacy": "owner_only",
+      "business_data_sharing": {
+        "status": "confirmed",
+        "direction": "one_way_agency_to_personal",
+        "opt_in": true,
+        "audited": true,
+        "allowed_fields": [
+          "tasks_assigned_to_owner (title, due date, priority)",
+          "agency_calendar_events_owner_attends",
+          "headline_financial_totals (e.g. monthly revenue; no client-level detail)"
+        ],
+        "never": [
+          "client confidential data",
+          "unrestricted agency records"
+        ]
+      },
+      "colour_tokens": {
+        "lipstick_red": "#B5180F",
+        "oxblood": "#6E1A1C",
+        "dusty_rose": "#C98B8F",
+        "bone": "#EEEAE3",
+        "ink": "#0E0E0E",
+        "source": "Colours only from 'No_Name_Brand_Identity_Pitch_v2' palette; no brand name"
+      },
+      "home_screen": {
+        "status": "confirmed",
+        "widgets": [
+          "today_agenda_and_tasks (incl. shared agency deadlines)",
+          "money_snapshot",
+          "health_and_fitness",
+          "goals_progress"
+        ]
+      },
+      "ai_briefings": {
+        "status": "confirmed",
+        "morning_brief": true,
+        "evening_wrap": true
+      },
+      "data_sources": {
+        "status": "confirmed_intent_feasibility_to_verify",
+        "finance": [
+          "manual_entry",
+          "CSV_import",
+          "link_to_existing_investing_dashboard (Desktop/CLAUDE/01. JADA/01. INVESTING DASHBOARD — Next.js + Neon Postgres + Drizzle)"
+        ],
+        "health": [
+          "Apple Health (via iOS Shortcut/export; web apps cannot read HealthKit directly)",
+          "MyFitnessPal (verify API access; may flow via Apple Health)",
+          "Everfit (verify API/export)",
+          "manual_logging"
+        ],
+        "calendar": "Apple iCloud Calendar (CalDAV/feed approach to verify; owner enters any app-specific password themselves)"
+      }
+    },
+    "business": {
+      "name": "NAMETBC HQ",
+      "working_name": true,
+      "purpose": "Internal digital agency operating system",
+      "services": [
+        "social_media_management",
+        "content_creation_and_production",
+        "creative_direction",
+        "paid_advertising_performance_marketing",
+        "influencer_and_talent_management",
+        "brand_strategy",
+        "digital_marketing",
+        "website_management_as_a_service",
+        "CRM_and_email_marketing",
+        "PR_communications"
+      ],
+      "modules": [
+        "command_centre",
+        "CRM",
+        "projects",
+        "production",
+        "content_management",
+        "finance",
+        "team",
+        "knowledge_base",
+        "AI_agents"
+      ],
+      "ai_personality": "strategic_analytical_execution_focused",
+      "accent_direction": [
+        "orange",
+        "brown"
+      ],
+      "manual_control": {
+        "user_controls_deadlines": true,
+        "user_controls_assignments": true,
+        "tasks_assignable_to_projects_or_service_categories": true,
+        "editing_and_review_status_updates": true,
+        "automatic_workflow_generation_without_instruction": false,
+        "reports_may_be_generated_automatically": true,
+        "agency_approval_required_before_client_visibility": true
+      },
+      "finance": {
+        "native_finance_module": true,
+        "accounting_platform": null,
+        "future_integration": "open_provider_choice",
+        "payment_processing_in_OS": false,
+        "invoice_payment_status_tracking": true
+      },
+      "website_management": {
+        "scope": "agency_service_project_tracking_and_reporting",
+        "client_website_editing_in_portal": false
+      },
+      "roles": {
+        "status": "confirmed",
+        "founder": "Full access incl. finance, settings, permissions",
+        "department_lead": "Their department's clients and projects",
+        "member": "Only records they are assigned to",
+        "finance_visibility": "founders_only",
+        "departments": [
+          "Social & Content",
+          "Paid Media & Growth",
+          "Brand, PR & Talent"
+        ],
+        "multi_department_membership": true,
+        "member_visibility": "whole_projects_they_are_on",
+        "crm_pipeline_visibility": "founders_only",
+        "member_report_access": "read_only_for_their_projects",
+        "report_release_approvers": "founders_and_leads_for_own_departments_clients",
+        "lead_invoice_visibility": "status_only_no_amounts_own_departments_clients"
+      },
+      "colour_tokens": {
+        "espresso": "#2B1A12",
+        "orange": "#E2621B",
+        "cream": "#F3E9DC",
+        "source": "Colours only from DARE direction (DXB AGENCY BRANDING draft 04); no DARE name, logo or Bodoni"
+      },
+      "command_centre": {
+        "status": "confirmed",
+        "widgets": [
+          "deadlines_and_team_workload",
+          "content_pipeline_and_approvals",
+          "client_overview",
+          "finance_snapshot (founders only)"
+        ]
+      },
+      "content_stages": {
+        "status": "confirmed",
+        "stages": [
+          "brief",
+          "internal_review",
+          "client_review",
+          "amendments",
+          "approved",
+          "date_confirmed",
+          "shot",
+          "post_production",
+          "edit_internal_review",
+          "edit_client_review",
+          "edit_amendments",
+          "final_approved",
+          "scheduled",
+          "published"
+        ],
+        "editable_in_settings": true
+      },
+      "ai_first_jobs": {
+        "status": "confirmed",
+        "jobs": [
+          "draft_client_reports (approval before release)",
+          "status_summaries",
+          "draft_captions_and_copy",
+          "internal_nudges (no external messages without approval)"
+        ]
+      },
+      "current_tools": {
+        "status": "confirmed",
+        "task_management": "Runs natively in the OS for now; external task-tool integration possible later",
+        "import_from": [
+          "Google Sheets",
+          "Google Drive"
+        ],
+        "comms": "WhatsApp (integration feasibility to verify; official route is WhatsApp Business Platform, which may cost)"
+      }
+    },
+    "client_portal": {
+      "name": "NAMETBC CLIENT PORTAL",
+      "purpose": "Curated external client workspace",
+      "ai_assistant": false,
+      "accent_direction": [
+        "orange",
+        "red"
+      ],
+      "client_actions": [
+        "review_content",
+        "comment_on_content",
+        "approve_content",
+        "request_amendments",
+        "timestamped_video_feedback",
+        "view_project_progress",
+        "view_content_calendar_and_comment",
+        "view_approved_reports",
+        "view_invoices_and_payment_status",
+        "download_assets_via_dropbox"
+      ],
+      "client_uploads": "open_not_confirmed",
+      "prohibited_access": [
+        "internal_notes",
+        "internal_discussions",
+        "internal_finance_and_profitability",
+        "unapproved_reports_or_content",
+        "other_client_data",
+        "personal_workspace_data"
+      ],
+      "website_integration_or_editing": false,
+      "visibility": "agency_curated_and_permissioned",
+      "colour_note": "revisit_at_build"
+    }
+  },
+  "ai": {
+    "central_orchestrator": true,
+    "natural_language_execution": true,
+    "specialist_agents": {
+      "status": "confirmed",
+      "agency": [
+        "operations",
+        "project_management",
+        "production",
+        "client_services",
+        "growth_marketing",
+        "finance"
+      ],
+      "personal": "single_chief_of_staff",
+      "registry": "config/AGENT_REGISTRY.json"
+    },
+    "agent_to_agent_communication": "allowed_with_scoped_permissions_and_audit",
+    "business_personality": "strategic_analytical_execution_focused",
+    "personal_personality": "conversational_proactive_familiar",
+    "client_portal_ai": false,
+    "sensitive_action_approval_required": true,
+    "sensitive_actions": [
+      "external_communications",
+      "publishing_and_scheduling",
+      "client_report_release",
+      "client_visible_content_changes",
+      "payments_and_refunds",
+      "destructive_actions",
+      "permission_changes"
+    ],
+    "orb": {
+      "reference": {
+        "status": "confirmed",
+        "file": "../REFERENCE IMAGERY/nuH9ArfSIuGsznYn4TcK6HU5YZ2ObJ4aUuhrU7ngqlMHFLLEvswFSS_t69e1t85YIRD_eAIB4cOl8xHMX10edEBU8Jt2puc0GZwVXGqK5LeQQJXsyt3BawdgTSQB9OhZvJmuzx218CDO-fVXZ1yID560_iyEadEAYZ921xoUGxADWoB9rLMAumIMzFBexKOB.jpeg",
+        "description": "Spherical orb formed from fine blue/violet particle ribbons with magenta-red inner wisps on a black background. Use as high-level visual direction only; create an original design."
+      },
+      "home_screen": "large_central_animated_reactive_orb",
+      "in_app": "small_persistent_ambient_floating_orb",
+      "states": [
+        "idle",
+        "listening",
+        "thinking",
+        "executing",
+        "awaiting_approval",
+        "complete",
+        "error"
+      ],
+      "initial_input": "text",
+      "voice": "future_capability_not_initial_scope",
+      "must_be_functional_component": true
+    },
+    "cross_environment_sharing": "explicit_opt_in_field_scoped_audited",
+    "assistant_names": {
+      "status": "confirmed",
+      "decision": "separate_names_for_personal_and_business_assistants",
+      "names": null
+    },
+    "ai_users": "all_internal_users_within_permissions",
+    "approvers": "founders + leads for own departments; finance/permissions/deletions founders only",
+    "internal_reversible_actions": "execute_when_explicitly_instructed_logged_with_undo",
+    "nudges": "in_app_to_assignees",
+    "model_strategy": "tiered_by_task_opus_ceiling",
+    "monthly_ai_budget_usd": 20
+  },
+  "integrations": {
+    "confirmed_platforms": [
+      "Instagram",
+      "Facebook",
+      "TikTok",
+      "LinkedIn",
+      "YouTube",
+      "Pinterest",
+      "Google Ads",
+      "Meta Ads"
+    ],
+    "confirmed_other_integrations": [
+      "Google Workspace",
+      "Dropbox",
+      "Google Drive",
+      "Adobe Premiere Pro_or_editing_workflow_integrations"
+    ],
+    "capability_areas": [
+      "social_scheduling_tools",
+      "CRM_platforms",
+      "email_marketing_platforms"
+    ],
+    "social_publishing": {
+      "native_publishing_where_official_APIs_allow": true,
+      "external_scheduler_option": true,
+      "specific_scheduler": null
+    },
+    "CRM_email": {
+      "native_capability": true,
+      "external_integrations_later": true
+    },
+    "storage": {
+      "providers": [
+        "Dropbox",
+        "Google Drive"
+      ],
+      "configurable_by": [
+        "client",
+        "project"
+      ],
+      "built_in_storage_scope": [
+        "branding_assets",
+        "business_documents_and_contracts"
+      ],
+      "large_content_assets": "remain_in_cloud_storage",
+      "client_downloads": "Dropbox_permissioned_access",
+      "client_uploads": "not_confirmed",
+      "contracts": "store_signed_contract_files_only_no_e_signing_in_OS"
+    },
+    "accounting": {
+      "provider": null,
+      "decision": "defer_until_user_selects_provider",
+      "native_finance_module": true
+    },
+    "removed": [
+      {
+        "name": "Stripe",
+        "date": "2026-12-09",
+        "reason": "The OS does not take payments. Invoice payment status is tracked as data."
+      }
+    ]
+  },
+  "analytics": {
+    "initial_client_metrics": [
+      "audience_growth",
+      "audience_demographics_where_available",
+      "reach",
+      "impressions",
+      "engagement",
+      "engagement_rate",
+      "content_performance",
+      "video_views",
+      "watch_time",
+      "website_traffic_where_connected",
+      "conversions_where_connected",
+      "paid_spend",
+      "ROAS",
+      "CPC"
+    ],
+    "editable_configuration": true,
+    "historical_tracking": true,
+    "month_on_month_comparisons": true,
+    "show_source_and_last_sync": true,
+    "internal_only_metrics": [
+      "agency_profitability",
+      "cross_client_performance"
+    ],
+    "client_visibility_requires_agency_approval": true
+  },
+  "ux": {
+    "visual_direction": "Notion clarity blended with Apple premium simplicity; editorial with soft colour",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "navigation": "hybrid_sidebar_and_top_navigation",
+    "information_density": "balanced_middle_ground",
+    "customisable_widgets": true,
+    "universal_command_bar": true,
+    "dashboard_home_plus_persistent_AI_interface": true,
+    "responsive": true,
+    "brand_assets": "to_be_supplied_later",
+    "centralised_brand_tokens": true,
+    "brand_relationship": "OS_separate_from_agency_brand",
+    "typography": "Inter_only",
+    "default_theme": "follow_system",
+    "mobile_usage": "sometimes_responsive_web_desktop_primary"
+  },
+  "security": {
+    "RBAC": true,
+    "client_tenant_isolation": "mandatory_server_side",
+    "personal_data_isolation": true,
+    "least_privilege_integrations_and_agents": true,
+    "audit_logs": true,
+    "secure_secret_management": true,
+    "approval_gates": true,
+    "backup_and_restore": true,
+    "data_retention_policy": {
+      "status": "confirmed",
+      "soft_delete_recovery_days": 30,
+      "audit_log_retention_months": 12
+    },
+    "backups": {
+      "status": "confirmed",
+      "method": "nightly encrypted pg_dump via GitHub Action",
+      "destination": "private Dropbox folder (app-folder scoped)"
+    }
+  },
+  "development": {
+    "sequence": [
+      "shared_backend_and_security_architecture",
+      "visual_shell_for_personal_and_agency_environments",
+      "progressive_implementation_of_personal_and_agency_environments",
+      "client_portal_later"
+    ],
+    "no_big_bang_build": true,
+    "test_each_milestone": true,
+    "no_fake_live_integrations": true,
+    "client_portal": {
+      "status": "confirmed",
+      "decision": "deferred_build_but_designed_in",
+      "notes": "Database, auth and permissions stay client-tenant-ready from day one; no portal screens until personal + agency OS work."
+    },
+    "builders": "owner_with_Claude_only",
+    "source_control": "GitHub_private_repository"
+  },
+  "scale_at_launch": {
+    "status": "confirmed",
+    "agency_users": "owner plus fewer than 5 team members",
+    "client_organisations": "fewer than 10"
+  },
+  "second_brain": {
+    "status": "confirmed",
+    "added": "2026-12-09",
+    "design_document": "CORE_DOCUMENTS/11_SECOND_BRAIN_AND_KNOWLEDGE.md",
+    "foundational": true,
+    "domains": {
+      "personal_brain": "JA WAR ROOM HQ",
+      "business_brain": "NAMETBC HQ",
+      "client_knowledge": "per client_id; portal shows approved items later (no portal AI)"
+    },
+    "rules": [
+      "retrieval limited by permissions and active workspace",
+      "no automatic cross-domain transfer; explicit, audited sharing only",
+      "epistemic status: verified | user_decision | ai_suggestion | unverified",
+      "no silent overwrite; version history and decision records",
+      "convert to tasks/projects/reminders only on explicit instruction",
+      "source attribution on retrieval"
+    ],
+    "replaces_modules": [
+      "personal.notes_and_knowledge",
+      "business.knowledge_base"
+    ],
+    "proposed_tech": {
+      "vector_search": "pgvector in Supabase under RLS (approved)",
+      "embeddings_provider": "decide_at_build_time"
+    },
+    "capture": [
+      "in_app_quick_capture",
+      "email_forwarding (one address per workspace)",
+      "link_saving_browser_and_phone"
+    ],
+    "organising": "ai_suggests_user_confirms",
+    "surfacing": "in_context_and_briefings_no_push",
+    "imports_at_launch": [
+      "Apple Notes (export files)",
+      "Google Docs/Drive",
+      "Dropbox documents"
+    ],
+    "ai_processing": "all_domains_via_no_training_APIs_never_mixed",
+    "ai_generated_knowledge": "saved_only_after_user_approval",
+    "maintenance": "weekly_review_digest",
+    "business_brain_default_visibility": "all_internal"
+  }
+}

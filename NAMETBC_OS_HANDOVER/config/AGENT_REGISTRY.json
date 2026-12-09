@@ -1,0 +1,282 @@
+{
+  "status": "confirmed_lineup_2026-12-09",
+  "notes": "Agent line-up, rules and autonomy are confirmed. Per-agent tool allowlists are proposed defaults, reviewed when each module is built.",
+  "global_controls": {
+    "least_privilege": true,
+    "requesting_user_permission_ceiling": true,
+    "active_workspace_scoped": true,
+    "agent_to_agent_delegation_scoped": true,
+    "audit_all_actions": true,
+    "approval_required_for_sensitive_actions": true,
+    "internal_reversible_actions": "execute_when_explicitly_instructed_logged_with_undo",
+    "agency_approvers": "founders_all; leads for their own departments' clients; finance, permissions and deletions founders_only",
+    "nudges": "in_app_notifications_to_assignees_with_summary_to_owner"
+  },
+  "model_strategy": {
+    "status": "confirmed",
+    "approach": "tiered_by_task",
+    "ceiling": "Opus (most capable tier is Opus; do not use a higher tier)",
+    "tiers": {
+      "small": "Haiku: tagging, filing suggestions, classification, nudges",
+      "mid": "Sonnet: chat, summaries, captions/copy drafts, briefings, review digest",
+      "top": "Opus: client report drafts, strategy, cross-source synthesis"
+    }
+  },
+  "ai_budget": {
+    "status": "confirmed",
+    "monthly_ceiling_usd": 20,
+    "includes": [
+      "Claude API",
+      "embeddings"
+    ],
+    "cap_behaviour": {
+      "status": "provisional_default_configurable",
+      "alerts_at_percent": [
+        50,
+        80
+      ],
+      "at_100_percent": "pause automatic jobs (briefings, bulk indexing, digests); route chat to small tier; owner can raise cap"
+    }
+  },
+  "orchestrators": [
+    {
+      "id": "business_orchestrator",
+      "workspace": "NAMETBC HQ",
+      "name": null,
+      "personality": "strategic, analytical, execution-focused",
+      "responsibilities": [
+        "interpret_user_intent",
+        "select_authorised_agent",
+        "coordinate_delegation",
+        "enforce_permissions",
+        "request_approval",
+        "summarise_outcomes",
+        "cite_sources"
+      ],
+      "must_not": [
+        "exceed_requesting_user_permissions",
+        "access_personal_workspace",
+        "auto_create_workflows_tasks_assignments_or_deadlines_without_explicit_instruction",
+        "save_AI_generated_knowledge_without_approval",
+        "cross_personal_business_boundary",
+        "perform_sensitive_actions_without_approval"
+      ]
+    },
+    {
+      "id": "chief_of_staff",
+      "workspace": "JA WAR ROOM HQ",
+      "name": null,
+      "structure": "single_agent_no_specialists",
+      "personality": "conversational, proactive, familiar",
+      "data_scope": "all personal modules, Personal Brain, shared_items (read-only)",
+      "duties": [
+        "morning_brief",
+        "evening_wrap",
+        "organise_remind_research",
+        "personal_brain_capture_and_retrieval",
+        "weekly_review_digest (personal)"
+      ],
+      "allowed_tools_v1": [
+        "read/write personal tasks, events, goals, notes",
+        "read personal finance & health",
+        "read shared_items",
+        "search Personal Brain",
+        "propose knowledge suggestions"
+      ],
+      "prohibited": [
+        "access_agency_or_client_data_beyond_shared_items",
+        "reveal_personal_data_outside_personal_workspace",
+        "save_AI_generated_knowledge_without_approval"
+      ],
+      "approval_required_for": [
+        "external_communications",
+        "bookings_or_purchases",
+        "destructive_actions"
+      ],
+      "default_model_tier": "mid"
+    }
+  ],
+  "agency_agents": [
+    {
+      "id": "operations",
+      "name": "Operations",
+      "status": "confirmed",
+      "purpose": "Agency-wide oversight: team workload, capacity, SOP adherence, stuck/overdue work.",
+      "data_scope": "Projects, tasks and workload the user can see; Business Brain SOPs.",
+      "available_to": "all_internal_users_within_their_permissions",
+      "allowed_tools_v1": [
+        "read projects/tasks/workload",
+        "send in-app nudges to assignees",
+        "search Business Brain",
+        "propose knowledge suggestions"
+      ],
+      "tool_list_status": "proposed_default_review_at_Phase_3",
+      "prohibited": [
+        "exceed_requesting_user_permissions",
+        "access_personal_workspace",
+        "auto_create_workflows_tasks_assignments_or_deadlines_without_explicit_instruction",
+        "save_AI_generated_knowledge_without_approval"
+      ],
+      "approval_required_for": [
+        "external_communications",
+        "publishing_and_scheduling",
+        "client_report_release",
+        "client_visible_content_changes",
+        "destructive_actions",
+        "permission_changes"
+      ],
+      "default_model_tier": "small/mid"
+    },
+    {
+      "id": "project_management",
+      "name": "Project Management",
+      "status": "confirmed",
+      "purpose": "Projects, tasks and deadlines as directed by the user.",
+      "data_scope": "Projects and tasks the user can see.",
+      "available_to": "all_internal_users_within_their_permissions",
+      "allowed_tools_v1": [
+        "create/update tasks and projects when instructed",
+        "update statuses",
+        "summarise project status"
+      ],
+      "tool_list_status": "proposed_default_review_at_Phase_3",
+      "prohibited": [
+        "exceed_requesting_user_permissions",
+        "access_personal_workspace",
+        "auto_create_workflows_tasks_assignments_or_deadlines_without_explicit_instruction",
+        "save_AI_generated_knowledge_without_approval"
+      ],
+      "approval_required_for": [
+        "external_communications",
+        "publishing_and_scheduling",
+        "client_report_release",
+        "client_visible_content_changes",
+        "destructive_actions",
+        "permission_changes"
+      ],
+      "default_model_tier": "mid"
+    },
+    {
+      "id": "production",
+      "name": "Production",
+      "status": "confirmed",
+      "purpose": "Content pipeline from brief to published: stages, shoot dates, post-production, edit review loops; drafts captions and copy.",
+      "data_scope": "Content items/versions, projects, Client Knowledge (brand guidelines) for visible clients.",
+      "available_to": "all_internal_users_within_their_permissions",
+      "allowed_tools_v1": [
+        "move content between stages when instructed",
+        "draft captions/copy",
+        "read Client Knowledge",
+        "add internal comments"
+      ],
+      "tool_list_status": "proposed_default_review_at_Phase_3",
+      "prohibited": [
+        "exceed_requesting_user_permissions",
+        "access_personal_workspace",
+        "auto_create_workflows_tasks_assignments_or_deadlines_without_explicit_instruction",
+        "save_AI_generated_knowledge_without_approval"
+      ],
+      "approval_required_for": [
+        "external_communications",
+        "publishing_and_scheduling",
+        "client_report_release",
+        "client_visible_content_changes",
+        "destructive_actions",
+        "permission_changes"
+      ],
+      "default_model_tier": "mid"
+    },
+    {
+      "id": "client_services",
+      "name": "Client Services",
+      "status": "confirmed",
+      "purpose": "Client status summaries, client knowledge upkeep, drafting client communications and assembling client reports.",
+      "data_scope": "Clients the user can see; Client Knowledge; released/approved reports.",
+      "available_to": "all_internal_users_within_their_permissions",
+      "allowed_tools_v1": [
+        "summarise client status",
+        "draft client messages (sending requires approval)",
+        "assemble report drafts",
+        "propose Client Knowledge updates"
+      ],
+      "tool_list_status": "proposed_default_review_at_Phase_3",
+      "prohibited": [
+        "exceed_requesting_user_permissions",
+        "access_personal_workspace",
+        "auto_create_workflows_tasks_assignments_or_deadlines_without_explicit_instruction",
+        "save_AI_generated_knowledge_without_approval",
+        "send_client_communications_without_approval"
+      ],
+      "approval_required_for": [
+        "external_communications",
+        "publishing_and_scheduling",
+        "client_report_release",
+        "client_visible_content_changes",
+        "destructive_actions",
+        "permission_changes"
+      ],
+      "default_model_tier": "mid/top"
+    },
+    {
+      "id": "growth_marketing",
+      "name": "Growth & Marketing",
+      "status": "confirmed",
+      "purpose": "Analytics, paid media and performance insights; performance sections of client reports; recommendations.",
+      "data_scope": "Analytics sources and metric snapshots for visible clients; internal cross-client comparisons only for founders.",
+      "available_to": "all_internal_users_within_their_permissions",
+      "allowed_tools_v1": [
+        "query metric snapshots",
+        "draft performance analysis",
+        "recommend actions (as AI suggestions)"
+      ],
+      "tool_list_status": "proposed_default_review_at_Phase_3",
+      "prohibited": [
+        "exceed_requesting_user_permissions",
+        "access_personal_workspace",
+        "auto_create_workflows_tasks_assignments_or_deadlines_without_explicit_instruction",
+        "save_AI_generated_knowledge_without_approval",
+        "expose_cross_client_data_to_non_founders"
+      ],
+      "approval_required_for": [
+        "external_communications",
+        "publishing_and_scheduling",
+        "client_report_release",
+        "client_visible_content_changes",
+        "destructive_actions",
+        "permission_changes"
+      ],
+      "default_model_tier": "mid/top"
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "status": "confirmed",
+      "purpose": "Agency finance tracking: invoices, revenue/cost entries, finance snapshot, headline totals for the owner's personal sharing.",
+      "data_scope": "Finance tables — founders only.",
+      "available_to": "founders_only",
+      "allowed_tools_v1": [
+        "read/write invoices and finance entries when instructed",
+        "produce finance snapshot",
+        "compute headline totals for share_rules"
+      ],
+      "tool_list_status": "proposed_default_review_at_Phase_3",
+      "prohibited": [
+        "exceed_requesting_user_permissions",
+        "access_personal_workspace",
+        "auto_create_workflows_tasks_assignments_or_deadlines_without_explicit_instruction",
+        "save_AI_generated_knowledge_without_approval",
+        "expose_finance_to_non_founders",
+        "process_payments"
+      ],
+      "approval_required_for": [
+        "external_communications",
+        "publishing_and_scheduling",
+        "client_report_release",
+        "client_visible_content_changes",
+        "destructive_actions",
+        "permission_changes"
+      ],
+      "default_model_tier": "mid"
+    }
+  ]
+}

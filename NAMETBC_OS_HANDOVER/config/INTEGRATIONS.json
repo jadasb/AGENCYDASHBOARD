@@ -1,0 +1,148 @@
+{
+  "confirmed": [
+    {
+      "name": "Instagram",
+      "category": "social",
+      "status": "planned",
+      "notes": "Official API capabilities and permissions must be validated."
+    },
+    {
+      "name": "Facebook",
+      "category": "social",
+      "status": "planned"
+    },
+    {
+      "name": "TikTok",
+      "category": "social",
+      "status": "planned",
+      "notes": "Validate account type and API capability constraints."
+    },
+    {
+      "name": "LinkedIn",
+      "category": "social",
+      "status": "planned"
+    },
+    {
+      "name": "YouTube",
+      "category": "social",
+      "status": "planned"
+    },
+    {
+      "name": "Pinterest",
+      "category": "social",
+      "status": "planned"
+    },
+    {
+      "name": "Google Ads",
+      "category": "paid_media",
+      "status": "planned"
+    },
+    {
+      "name": "Meta Ads",
+      "category": "paid_media",
+      "status": "planned"
+    },
+    {
+      "name": "Google Workspace",
+      "category": "productivity",
+      "status": "planned"
+    },
+    {
+      "name": "Dropbox",
+      "category": "storage",
+      "status": "planned"
+    },
+    {
+      "name": "Google Drive",
+      "category": "storage",
+      "status": "planned"
+    },
+    {
+      "name": "Adobe Premiere Pro / editing workflows",
+      "category": "production",
+      "status": "research_required"
+    },
+    {
+      "name": "Apple Health",
+      "category": "personal_health",
+      "status": "research_required",
+      "notes": "No web API; use iOS Shortcut/export to push daily stats."
+    },
+    {
+      "name": "MyFitnessPal",
+      "category": "personal_health",
+      "status": "research_required",
+      "notes": "Verify API availability; fallback via Apple Health."
+    },
+    {
+      "name": "Everfit",
+      "category": "personal_health",
+      "status": "research_required",
+      "notes": "Verify API/export options."
+    },
+    {
+      "name": "Apple iCloud Calendar",
+      "category": "personal_calendar",
+      "status": "research_required",
+      "notes": "CalDAV or calendar feed; verify read/write and auth approach."
+    },
+    {
+      "name": "Investing dashboard (owner's own app)",
+      "category": "personal_finance",
+      "status": "planned",
+      "notes": "Internal app at Desktop/CLAUDE/01. JADA/01. INVESTING DASHBOARD (Next.js, Neon Postgres, Drizzle). Read-only link; design seam TBD."
+    },
+    {
+      "name": "WhatsApp",
+      "category": "communications",
+      "status": "research_required",
+      "notes": "Personal WhatsApp has no official API; WhatsApp Business Platform is the official route and may cost."
+    },
+    {
+      "name": "Google Sheets import",
+      "category": "migration",
+      "status": "planned",
+      "notes": "Import existing trackers."
+    }
+  ],
+  "capability_requirements": [
+    {
+      "category": "social_scheduling",
+      "approach": "native_where_supported_and_external_scheduler_option",
+      "provider": null
+    },
+    {
+      "category": "CRM",
+      "approach": "native_capability_plus_external_connectors",
+      "provider": null
+    },
+    {
+      "category": "email_marketing",
+      "approach": "native_capability_plus_external_connectors",
+      "provider": null
+    },
+    {
+      "category": "accounting",
+      "approach": "native_finance_module_now_external_integration_later",
+      "provider": null
+    },
+    {
+      "category": "task_management",
+      "approach": "native_in_OS_now_external_connector_later",
+      "provider": null
+    }
+  ],
+  "rules": [
+    "Do not mark an integration connected until OAuth/authorisation and a real sync test succeed.",
+    "Use official APIs and document scopes, rate limits, supported features and limitations.",
+    "Store tokens in encrypted secret storage, never in JSON or source control.",
+    "Support reconnect, revoke, sync status, error handling and audit events."
+  ],
+  "removed": [
+    {
+      "name": "Stripe",
+      "date": "2026-12-09",
+      "reason": "OS does not take payments."
+    }
+  ]
+}
