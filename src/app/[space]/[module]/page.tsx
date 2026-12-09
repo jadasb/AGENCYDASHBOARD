@@ -5,11 +5,19 @@ import { Icon } from "@/components/Icon";
 import { getShellSession } from "@/lib/session";
 import { SPACES, isSpaceKey } from "@/lib/spaces";
 
+// Modules with their own routes (src/app/[space]/<slug>) are left out here.
+const BUILT_AGENCY_MODULES = new Set(["clients", "projects"]);
+
 export function generateStaticParams() {
   return (["personal", "agency"] as const).flatMap((space) =>
-    SPACES[space].modules.map((m) => ({ space, module: m.slug })),
+    SPACES[space].modules
+      .filter((m) => !(space === "agency" && BUILT_AGENCY_MODULES.has(m.slug)))
+      .map((m) => ({ space, module: m.slug })),
   );
 }
+
+// Signed-in, per-user content: rendered per request, so not validated for instant navigation.
+export const instant = false;
 
 export default function ModulePage({ params }: PageProps<"/[space]/[module]">) {
   return (

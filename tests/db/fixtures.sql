@@ -51,9 +51,12 @@ begin
   insert into tests.ids values
     ('personal', (r ->> 'personal_workspace_id')::uuid),
     ('agency',   (r ->> 'agency_workspace_id')::uuid);
-  insert into tests.ids select 'dept_social', id from public.departments where name = 'Social & Content';
-  insert into tests.ids select 'dept_paid',   id from public.departments where name = 'Paid Media & Growth';
-  insert into tests.ids select 'svc_social',  id from public.services where key = 'social_media_management';
+  insert into tests.ids select 'dept_social', id from public.departments where name = 'Social & Content'
+    and workspace_id = (r ->> 'agency_workspace_id')::uuid;
+  insert into tests.ids select 'dept_paid',   id from public.departments where name = 'Paid Media & Growth'
+    and workspace_id = (r ->> 'agency_workspace_id')::uuid;
+  insert into tests.ids select 'svc_social',  id from public.services where key = 'social_media_management'
+    and workspace_id = (r ->> 'agency_workspace_id')::uuid;
 end $$;
 
 insert into public.workspace_members (workspace_id, user_id, role) values

@@ -17,10 +17,10 @@ select is((select count(*) from public.projects where id = tests.id('P2')), 0::b
 select is((select count(*) from public.reports), 1::bigint, 'member reads the report attached to their project');
 
 -- Writes
-select lives_ok(format($$insert into public.tasks (workspace_id, client_id, project_id, title)
-                        values (%L, %L, %L, 'New task on my project')$$,
-                       tests.id('agency'), tests.id('C1'), tests.id('P1')),
-                'member can add a task to their project');
+select throws_ok(format($$insert into public.tasks (workspace_id, client_id, project_id, title)
+                         values (%L, %L, %L, 'New task on my project')$$,
+                        tests.id('agency'), tests.id('C1'), tests.id('P1')),
+                 '42501', null, 'member cannot create tasks, even on their own project (owner rule, Phase 3)');
 select throws_ok(format($$insert into public.tasks (workspace_id, client_id, project_id, title)
                          values (%L, %L, %L, 'Sneaky')$$,
                         tests.id('agency'), tests.id('C1'), tests.id('P3')),

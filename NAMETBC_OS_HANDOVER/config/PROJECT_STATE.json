@@ -1,7 +1,7 @@
 {
   "project": "NAMETBC OS / JA WAR ROOM HQ / NAMETBC CLIENT PORTAL",
   "last_updated": "2026-12-09",
-  "phase": "phase_2_visual_shell_in_progress",
+  "phase": "phase_3_agency_core_in_progress",
   "completed": [
     "Three-environment product vision established",
     "Shared backend with separated workspaces agreed",
@@ -36,15 +36,17 @@
     "Agent registry confirmed: 6 agency agents + business orchestrator; single personal chief of staff",
     "AI rules confirmed: instructed internal actions with undo; founders + leads approve; all internal users; in-app nudges; tiered models (Opus ceiling); ~$20/month AI budget",
     "Phase 1: repo scaffold, 9 SQL migrations with RLS, 97 pgTAP security checks passing locally, sign-in + workspace switch shell",
-    "Phase 2: visual shell for both workspaces (themes, navigation, switcher, command bar, rearrangeable widgets, AI orb with 7 states, module placeholders, mobile layout)"
+    "Phase 2: visual shell for both workspaces (themes, navigation, switcher, command bar, rearrangeable widgets, AI orb with 7 states, module placeholders, mobile layout)",
+    "Phase 3 slice 1: clients, projects and tasks with owner-confirmed statuses and permissions (RLS + task guard, 120 security checks passing locally and on dev); clients and projects screens; live Deadlines & workload and Client overview widgets"
   ],
   "next_steps": [
+    "Owner review of Phase 3 slice 1 (Clients and Projects in NAMETBC HQ); then the next Phase 3 slice (content pipeline and approvals)",
+    "Owner: create the production Supabase project and link Vercel when ready to deploy",
+    "Owner: reset the dev database password (it was exposed in chat) and update DATABASE_URL in .env.local",
     "Owner review of the Phase 2 shell (run npm run dev, open http://localhost:3000)",
-    "Owner: create GitHub private repo, Vercel Pro, and two Supabase projects (prod + dev) in the nearest region; put dev values in .env.local",
-    "Push migrations to the dev project and run npm run test:db -- --remote; verify pg_cron, storage policies and Vault there",
-    "Invite the owner account, run private.bootstrap_owner, and test sign-in + workspace switching end to end",
-    "Commit and push phase-1/foundation; then Phase 2 visual shell",
-    "Research feasibility of personal health/calendar integrations and WhatsApp before Phase 6"
+    "Research feasibility of personal health/calendar integrations and WhatsApp before Phase 6",
+    "Before inviting the team: set up a custom SMTP sender (e.g. Resend, owner signs up), add {{ .Token }} to Supabase's Magic Link template, then set AUTH_EMAIL_CODE=on to enable code sign-in (already built, switched off)",
+    "When everything else is built: remove dev auto sign-in (src/proxy.ts, DEV_AUTO_SIGNIN_EMAIL) and finish real sign-in with the owner"
   ],
   "open_decisions": [
     "OS product names and logos (colours now confirmed for personal + agency)",
@@ -60,7 +62,7 @@
     "Embeddings provider for semantic search (decide at build time)",
     "Per-agent tool allowlists (review as each module is built)",
     "AI budget cap behaviour (provisional default set)",
-    "Sign-in method (email link is the current default)"
+    "Sign-in method (current: emailed one-time code plus link; passkeys or Google could be added later)"
   ],
   "constraints": [
     "Do not auto-generate tasks, assignments, deadlines or recurring retainer workflows without explicit instruction",

@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import type { SpaceKey } from "./spaces";
 
 export type Membership = { id: string; kind: SpaceKey; name: string; role: string };
@@ -31,6 +32,8 @@ export async function getShellSession(viewing?: SpaceKey): Promise<ShellSession 
     };
   }
 
+  // Signed-in data is per request: never prerender it (the auth client reads the clock).
+  await io();
   const { createClient } = await import("./supabase/server");
   const supabase = await createClient();
   const { data: claims } = await supabase.auth.getClaims();

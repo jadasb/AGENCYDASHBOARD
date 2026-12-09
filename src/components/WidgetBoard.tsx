@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, GripVertical } from "lucide-react";
 
-export type BoardWidget = { key: string; title: string; empty: string; phase: string };
+// body: live content rendered on the server; without it the widget shows its empty state.
+export type BoardWidget = { key: string; title: string; empty: string; phase: string; body?: ReactNode };
 
 // Widget order is kept in this browser for now. It moves to the user's
 // profile in the database once preferences are built.
@@ -87,10 +88,12 @@ export function WidgetBoard({ storageKey, widgets }: { storageKey: string; widge
                   </div>
                 ) : null}
               </div>
-              <div className="empty">
-                <span className="empty-tag">Not connected · {w.phase}</span>
-                {w.empty}
-              </div>
+              {w.body ?? (
+                <div className="empty">
+                  <span className="empty-tag">Not connected · {w.phase}</span>
+                  {w.empty}
+                </div>
+              )}
             </li>
           );
         })}

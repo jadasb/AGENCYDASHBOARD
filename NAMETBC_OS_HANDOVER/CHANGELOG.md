@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-09 — Phase 3 slice 1: clients, projects, tasks (NAMETBC HQ)
+- **Owner rules applied:**
+  - Client status: Pipeline, Onboard, Active, Paused, Offboard, Ended. Project status: Briefing, Active, On hold, Completed. Task status: To do, In progress, Review, Done, plus a Blocked flag. Priority: Low, Normal, High, Urgent.
+  - Client fields: engagement type (retainer or one-off project), services bought, main contacts, start date, internal notes.
+  - Permissions: founders do everything. Department leads create projects and tasks, set deadlines and assign people for their department's clients. Members only change the status or Blocked flag of tasks assigned to them. Only founders add clients.
+- **Database:** two migrations (`20261210000100`, `20261210000200`):
+  - Status and priority checks; a `client_services` table; contact role and phone.
+  - New task policies, plus a guard that limits assignees to status and Blocked. `completed_at` is set when a task is marked Done.
+  - Assignments are audited. Only agency members can be assigned or staffed, and people can be removed and added back.
+  - 23 new security checks: **120 pass locally and on the dev database.** One earlier check changed: members can no longer create tasks on their own project (owner rule).
+- **Screens:**
+  - `/agency/clients`: list with status filters, new client, and a client page with projects, contacts and details.
+  - `/agency/projects`: My tasks, All open tasks, and Projects grouped by status. The project page shows tasks by status, the team, an edit form, and assigning people.
+  - All lists are ordered urgent first, then by deadline. Overdue deadlines are flagged.
+- **Live widgets:** "Deadlines & workload" and "Client overview" on the NAMETBC HQ home now show real records (only what the viewer may see). The other widgets still show "Not connected".
+- **Notes:**
+  - Contacts are records only; no portal access is created.
+  - Task deadlines are picked as a day and stored at midday UTC, so the day reads the same in every timezone.
+  - Nothing is created, assigned or scheduled automatically.
+
+## 2026-12-09 — Dev database live; code sign-in
+- **Supabase dev project** (region ap-northeast-1) now has all 9 migrations applied. The 97 security checks pass against it (`npm run test:db -- --remote`). The owner account is bootstrapped: JA WAR ROOM HQ (owner) and NAMETBC HQ (founder).
+- **Sign-in:** the email now carries a one-time code as well as the link. The code works on any device that shows the email; the link only works on the computer that asked for it. The address is held in a short-lived, http-only cookie between steps, never in the URL. Built but **switched off** (`AUTH_EMAIL_CODE=off`): Supabase only allows template edits once a custom SMTP sender is set up. Until then, sign-in is by email link opened on the same computer.
+- **Sign-in deferred (owner's decision):** while the product is being built, local development signs the owner in automatically (`DEV_AUTO_SIGNIN_EMAIL` plus the server-only service key). It uses a one-time admin token, sends no email, and works only under `next dev` on localhost, never on Vercel. Database access rules still apply. To be removed when real sign-in is built back in.
+
 ## 2026-12-09 — Phase 2 visual shell (in progress, branch `phase-1/foundation`)
 - **Built:** shared shell for JA WAR ROOM HQ (`/personal`) and NAMETBC HQ (`/agency`): sidebar plus top bar, workspace switcher, ⌘K command bar, home dashboards with rearrangeable widgets, a large animated AI orb on home and a small floating orb everywhere else. All 7 orb states work. Light and dark themes follow the system setting. The layout works on mobile.
 - **Built:** a placeholder page for every module, naming the phase it arrives in. CRM and Finance show as locked to non-founders, and the database enforces the same rule.
